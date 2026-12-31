@@ -1,25 +1,156 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#101827"><title>ONE PIECE SLOT SIMULATOR</title>
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0b1220">
+<title>ONE PIECE SLOT SIMULATOR Rev.0</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1220;--panel:#172235;--panel2:#202e45;--line:#33445f;--gold:#f6c453;--green:#48d597;--muted:#9fb0c8}*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#101a2b,#080d17);color:#f4f7fb;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 14px calc(18px + env(safe-area-inset-bottom))}main{max-width:620px;margin:auto}.head{padding:18px 4px 12px;text-align:center}.head small{letter-spacing:.18em;color:var(--gold);font-weight:800}.head h1{font-size:22px;margin:6px 0}.head p{margin:0;color:var(--muted);font-size:12px}.panel{background:rgba(23,34,53,.96);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 8px 24px #0003}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.stat{background:var(--panel2);border-radius:12px;padding:10px}.stat label{display:block;color:var(--muted);font-size:11px}.stat b{font-size:22px;display:block;margin-top:3px}.gold{color:var(--gold)}.green{color:var(--green)}.row{display:flex;justify-content:space-between;align-items:center;gap:8px}.muted{color:var(--muted)}.small{font-size:12px}.result{background:#0c1626;border:1px solid #344866;border-radius:14px;text-align:center;padding:18px 10px;margin:10px 0}.result .role{font-size:26px;font-weight:900}.result .detail{font-size:14px;color:var(--gold);margin-top:7px;min-height:20px}.tag{font-size:11px;background:#2b3b55;border-radius:20px;padding:4px 8px;color:#dce7f7}button,select,input{font:inherit}button{border:0;border-radius:13px;padding:13px 14px;font-weight:800;color:#101827;background:var(--gold);cursor:pointer}button:active{transform:scale(.98)}.lever{width:100%;font-size:22px;padding:18px;border-radius:15px;background:linear-gradient(180deg,#ffd66e,#e9a927);box-shadow:0 5px 0 #986719;margin:5px 0 10px}.secondary{background:#2b3b55;color:#f4f7fb;border:1px solid #465b79}.controls{display:flex;gap:8px;flex-wrap:wrap}.controls button{flex:1;min-width:100px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}select,input{background:#0c1626;color:#fff;border:1px solid var(--line);border-radius:9px;padding:10px;width:100%}.log{max-height:230px;overflow:auto;font-size:12px;line-height:1.55}.log div{padding:6px 0;border-bottom:1px solid #293950}.section-title{font-size:14px;color:var(--gold);font-weight:800;margin-bottom:10px}.footer{color:var(--muted);font-size:10px;text-align:center;padding:10px 4px 20px}
-</style></head><body><main>
-<div class="head"><small>EAST BLUE EDITION</small><h1>ONE PIECE SLOT SIMULATOR</h1><p>演出なし・抽選＆ゲーム進行シミュレーター</p></div>
-<section class="panel"><div class="row"><b>ゲーム状態</b><span class="tag" id="stateTag">通常時</span></div><div class="stats" style="margin-top:10px"><div class="stat"><label>持ちメダル</label><b id="coins">3,000枚</b></div><div class="stat"><label>通常時ゲーム数</label><b id="games">0G</b></div><div class="stat"><label>AT残り</label><b id="atleft">—</b></div><div class="stat"><label>累計差枚</label><b id="diff">0枚</b></div></div><div class="grid2" style="margin-top:10px"><div><label class="small muted">設定</label><select id="setting"><option value="1">設定1</option><option value="2">設定2</option><option value="3">設定3</option><option value="4">設定4</option><option value="5">設定5</option><option value="6">設定6</option></select></div><div><label class="small muted">初期メダル</label><input id="startCoins" type="number" value="3000" min="0" step="100"></div></div></section>
-<section class="panel"><div class="section-title">今回の抽選結果</div><div class="result"><div class="muted small" id="stepLabel">レバーオン待ち</div><div class="role" id="role">—</div><div class="detail" id="detail">ボタンを押して抽選開始</div></div><button class="lever" id="lever">LEVER ON</button><div class="controls"><button class="secondary" id="ten">10G回す</button><button class="secondary" id="fifty">50G回す</button><button class="secondary" id="reset">リセット</button></div><p class="small muted">1回押すと1G進行。10G・50Gボタンでまとめて回せます。</p></section>
-<section class="panel"><div class="section-title">進行状況</div><div class="row"><span>AT消化ゲーム</span><b id="atplayed">0G</b></div><div class="row"><span>直乗せ累計</span><b id="added">0G</b></div><div class="row"><span>海図</span><b id="charts">0枚</b></div><div class="row"><span>リーチ目回数</span><b id="reach">0回</b></div><div class="row"><span>高確状態</span><b id="high">なし</b></div><div class="row"><span>CZ/バトル</span><b id="czinfo">なし</b></div></section>
-<section class="panel"><div class="row"><div class="section-title">抽選ログ</div><button class="secondary" id="clearlog" style="padding:7px 10px;font-size:11px">ログ消去</button></div><div class="log" id="log"><div>シミュレーター起動。設定1・3,000枚で開始。</div></div></section><div class="footer">個人用の遊技シミュレーターです。実機の性能・規則を再現するものではありません。一部仕様は今後調整できます。</div>
-</main><script>
-(()=>{const $=id=>document.getElementById(id);let s;const roles=[['押し順ベル',1/1.97],['リプレイ',1/7.2],['共通ベル',1/17],['弱チェリー',1/90],['通常スイカ',1/115],['強チェリー',1/350],['チャンス目',1/220],['強スイカ',1/1050],['リーチ目',1/8000]];
+:root{color-scheme:dark;--bg:#0b1220;--panel:#172235;--panel2:#202e45;--line:#344761;--gold:#f6c453;--green:#48d597;--muted:#9fb0c8;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#101a2b,#080d17);color:#f4f7fb;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 12px calc(18px + env(safe-area-inset-bottom))}
+main{max-width:680px;margin:auto}.head{text-align:center;padding:17px 4px 10px}.head small{letter-spacing:.18em;color:var(--gold);font-weight:800}.head h1{font-size:21px;margin:6px 0}.head p{margin:0;color:var(--muted);font-size:11px}
+.panel{background:rgba(23,34,53,.97);border:1px solid var(--line);border-radius:15px;padding:13px;margin:9px 0;box-shadow:0 8px 24px #0003}.row{display:flex;justify-content:space-between;align-items:center;gap:8px}.title{font-size:14px;color:var(--gold);font-weight:850;margin-bottom:10px}.muted{color:var(--muted)}.small{font-size:11px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.stat{background:var(--panel2);border-radius:11px;padding:9px}.stat label{display:block;color:var(--muted);font-size:10px}.stat b{font-size:21px;display:block;margin-top:3px}.tag{font-size:11px;background:#2b3b55;border-radius:20px;padding:4px 8px}
+.result{background:#0c1626;border:1px solid #344866;border-radius:13px;text-align:center;padding:15px 9px;margin:8px 0}.role{font-size:25px;font-weight:900}.detail{font-size:13px;color:var(--gold);margin-top:6px;min-height:20px}
+button,select,input{font:inherit}button{border:0;border-radius:12px;padding:12px;font-weight:850;color:#101827;background:var(--gold)}button:active{transform:scale(.98)}.lever{width:100%;font-size:21px;padding:17px;background:linear-gradient(180deg,#ffd66e,#e9a927);box-shadow:0 4px 0 #986719;margin:5px 0 10px}.secondary{background:#2b3b55;color:#f4f7fb;border:1px solid #465b79}.controls{display:flex;gap:7px;flex-wrap:wrap}.controls button{flex:1;min-width:90px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}select,input{background:#0c1626;color:#fff;border:1px solid var(--line);border-radius:9px;padding:9px;width:100%}
+.lamps{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}.lamp{border:1px solid #3b4b63;background:#111c2d;border-radius:10px;padding:9px;font-size:12px}.lamp b{display:block;margin-top:4px}.on{color:#53e39d;text-shadow:0 0 10px #35c987}.off{color:#718096}
+.counterbar{display:flex;gap:4px;margin:7px 0}.counterbar i{height:8px;flex:1;background:#34445d;border-radius:4px}.counterbar i.hit{background:#40c98c}
+.log{max-height:330px;overflow:auto;font-size:11px;line-height:1.5}.log div{padding:6px 0;border-bottom:1px solid #293950}.history{max-height:440px;overflow:auto}.history table{border-collapse:collapse;width:100%;font-size:10px}.history th,.history td{padding:6px 4px;border-bottom:1px solid #2b3b55;text-align:left;vertical-align:top}.history th{color:var(--gold);position:sticky;top:0;background:#172235}.pos{color:var(--green)}.neg{color:var(--red)}.footer{color:var(--muted);font-size:10px;text-align:center;padding:10px 4px 20px}
+</style>
+</head><body><main>
+<header class="head"><small>EAST BLUE EDITION · REV.0</small><h1>ONE PIECE SLOT SIMULATOR</h1><p>抽選・ゲーム進行シミュレーター</p></header>
+<section class="panel">
+ <div class="row"><b>ゲーム状態</b><span class="tag" id="stateTag">通常時</span></div>
+ <div class="stats" style="margin-top:9px">
+  <div class="stat"><label>持ちメダル（概算）</label><b id="coins">3,000枚</b></div>
+  <div class="stat"><label>通常時ゲーム数（現在）</label><b id="games">0G</b></div>
+  <div class="stat"><label>AT残り</label><b id="atleft">—</b></div>
+  <div class="stat"><label>累計差枚（概算）</label><b id="diff">0枚</b></div>
+ </div>
+ <div class="grid2" style="margin-top:9px"><div><label class="small muted">設定</label><select id="setting"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div><div><label class="small muted">初期メダル</label><input id="startCoins" type="number" value="3000" min="0" step="100"></div></div>
+ <p class="small muted">※差枚・持ちメダルは役の払い出しを積み上げる概算。純増を払い出しとして加算しません。</p>
+</section>
+<section class="panel">
+ <div class="title">今回の抽選結果</div>
+ <div class="result"><div class="muted small" id="stepLabel">レバーオン待ち</div><div class="role" id="role">—</div><div class="detail" id="detail">ボタンを押して抽選開始</div><div class="small muted" id="payout">払い出し：—</div></div>
+ <button class="lever" id="lever">LEVER ON</button>
+ <div class="controls"><button class="secondary" id="ten">10G回す</button><button class="secondary" id="fifty">50G回す</button><button class="secondary" id="reset">リセット</button></div>
+ <p class="small muted">まとめ回しでも1Gずつ履歴に記録します。</p>
+</section>
+<section class="panel">
+ <div class="title">状態ランプ</div>
+ <div class="lamps">
+  <div class="lamp">🍒 チェリー高確<b id="chLamp" class="off">消灯</b></div>
+  <div class="lamp">🍉 スイカ高確<b id="wmLamp" class="off">消灯</b></div>
+  <div class="lamp">🔔 ベル高確<b id="bellLamp" class="off">消灯</b></div>
+  <div class="lamp">⚔️ バトル高確<b id="battleLamp" class="off">消灯</b></div>
+  <div class="lamp">✨ CZ高確<b id="czLamp" class="off">未設定</b></div>
+ </div>
+ <p class="small muted">CZ高確は過去の確定仕様に滞在条件・継続G数が見当たらないため、抽選を創作せず表示枠のみ設置。</p>
+</section>
+<section class="panel">
+ <div class="title">通常時カウンター</div>
+ <div class="row"><b>🍉 スイカカウンター</b><b id="waterCount">0 / 10</b></div>
+ <div class="counterbar" id="waterBar"></div><div class="small muted" id="waterNext">次の抽選まであと10回</div>
+ <div class="row" style="margin-top:10px"><span>周期CZの次回到達</span><b id="nextCycle">100G</b></div>
+</section>
+<section class="panel">
+ <div class="title">進行状況</div>
+ <div class="row"><span>AT消化ゲーム</span><b id="atplayed">0G</b></div>
+ <div class="row"><span>直乗せ累計</span><b id="added">0G</b></div>
+ <div class="row"><span>海図</span><b id="charts">0枚</b></div>
+ <div class="row"><span>リーチ目回数（AT中）</span><b id="reach">0回</b></div>
+ <div class="row"><span>CZ / バトル</span><b id="czinfo">なし</b></div>
+</section>
+<section class="panel"><div class="row"><div class="title">1Gごとの履歴</div><button class="secondary" id="clearlog" style="padding:6px 9px;font-size:10px">履歴消去</button></div><div class="history"><table><thead><tr><th>G</th><th>状態 / 役</th><th>抽選・結果</th><th>払出</th></tr></thead><tbody id="history"></tbody></table></div></section>
+<section class="panel"><div class="title">仕様メモ</div><div class="small muted">Rev.0で確定している抽選値を優先。未確定のCZ高確仕様・一部演出や細部は仮実装せず、後から確認して追加します。バトル／特化ゾーン／上位ATの一部は次段階の実装対象です。</div></section>
+<div class="footer">個人用シミュレーター。実機の性能・規則を再現するものではありません。</div>
+</main>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id);
 const pick=a=>{let x=Math.random(),z=0;for(const [v,p] of a){z+=p;if(x<z)return v}return a[a.length-1][0]};
-function fresh(){let c=+$('startCoins').value||3000;return{coins:c,start:c,normalG:0,at:0,atPlayed:0,added:0,charts:0,reach:0,cz:null,czG:0,high:{},battleHigh:0,mode:'normal'} }
-function log(t){let d=document.createElement('div');d.textContent=t;$('log').prepend(d)}function weak(r){return r==='弱チェリー'||r==='通常スイカ'}function strong(r){return ['強チェリー','チャンス目','強スイカ'].includes(r)}function add(g,w){s.at+=g;s.added+=g;log(w+'：＋'+g+'G')}
-function startAT(){s.mode='at';s.at=50;s.atPlayed=0;s.charts=0;s.reach=0;log('AT「アーロン一味との戦い」突入！ 初期50G')}
-function highLen(){return pick([[10,.5],[15,.2],[20,.2],[30,.1]])}function direct(r){if(r==='弱チェリー'&&Math.random()<.25)add(pick([[10,.8],[30,.15],[50,.05]]),'弱チェリー直乗せ');if(r==='通常スイカ'&&Math.random()<.05)add(pick([[50,.8],[100,.15],[200,.025],[300,.025]]),'通常スイカ直乗せ');if(r==='強チェリー')add(pick([[30,.5],[50,.35],[100,.1],[300,.05]]),'強チェリー直乗せ');if(r==='チャンス目')add(pick([[30,.9],[50,.08],[100,.02]]),'チャンス目直乗せ');if(r==='強スイカ')add(pick([[100,.9],[300,.1]]),'強スイカ直乗せ')}
-function battle(){let name=pick([['ウソップVSチュウ',1/3],['サンジVSクロオビ',1/3],['ゾロVSハチ',1/3]]);let win=Math.random()<.48;log('バトル：'+name+'（4G）→ '+(win?'勝利！':'敗北'));if(win){let z=pick([['ウソップ',.4],['ナミ',.25],['サンジ',.25],['ゾロ',.095],['赤髪海賊団',.005]]);let g=pick(z==='ウソップ'?[[15,.55],[25,.3],[45,.15]]:z==='ナミ'?[[10,.3],[40,.4],[70,.2],[100,.1]]:z==='サンジ'?[[30,.3],[50,.4],[100,.25],[300,.05]]:z==='ゾロ'?[[100,.5],[150,.25],[300,.2],[500,.05]]:[[100,.2],[200,.4],[300,.3],[500,.1]]);add(g,z+'ゾーン')}}
-function tickHigh(){for(let k in s.high){if(--s.high[k]<=0)delete s.high[k]}if(s.battleHigh>0)s.battleHigh--}
-function atGame(r){s.atPlayed++;s.coins+=2.5;let note='';if(r==='リーチ目'){s.reach++;s.charts++;note='リーチ目！エピソードボーナス＋海図1枚'}if(weak(r)||strong(r))direct(r);if(r==='強チェリー'){s.high['チェリー高確']=(s.high['チェリー高確']||0)+highLen();log('チェリー高確突入')}if(r==='強スイカ'){s.high['スイカ高確']=(s.high['スイカ高確']||0)+highLen();log('スイカ高確突入')}if(r==='チャンス目'&&Math.random()<.1){s.high['ベル高確']=(s.high['ベル高確']||0)+highLen();log('ベル高確突入')}if(r==='弱チェリー'&&Math.random()<.33){s.battleHigh+=highLen();log('バトル高確突入')}if(s.high['チェリー高確']>0&&r==='弱チェリー')add(10,'チェリー高確');if(s.high['スイカ高確']>0&&r==='通常スイカ')add(50,'スイカ高確');if(s.high['ベル高確']>0&&['押し順ベル','共通ベル','チャンス目'].includes(r))add(pick([[10,.6],[30,.3],[50,.1]]),'ベル高確');if(s.battleHigh>0&&(strong(r)||(weak(r)&&Math.random()<.05)))battle();tickHigh();s.at--;if(s.at<=0){s.mode='normal';s.at=0;log('AT終了。通常時へ戻ります。')}return note}
-function normalGame(r){s.normalG++;s.coins-=50/32;if(r==='リーチ目'){startAT();return'リーチ目でAT直撃！'}let p={100:1,200:.2,300:1,400:.1,500:.15,600:1,700:.15,800:.3,900:.3};if(s.normalG%100===0&&p[s.normalG]&&Math.random()<p[s.normalG]){s.cz='周期CZ';s.czG=0;s.mode='cz';log('周期CZ突入！');return'周期CZ当選'}if((r==='強チェリー'&&Math.random()<.25)||(r==='チャンス目'&&Math.random()<.15)||(r==='強スイカ'&&Math.random()<.8)){s.cz='レア役CZ';s.czG=0;s.mode='cz';log('レア役CZ突入！');return'レア役CZ当選'}if(s.normalG>=1000){startAT();return'1000G天井でAT直撃'}return''}
-function czGame(r){s.czG++;let ok=strong(r)||(weak(r)&&Math.random()<.4);if(s.cz==='周期CZ')ok=Math.random()<(s.czG===1?.152:.152);if(ok){s.cz=null;startAT();return'CZ突破！'}if(s.czG>=10){log('CZ失敗。通常時へ');s.cz=null;s.mode='normal';return'CZ失敗'}return s.cz+' '+s.czG+'G目'}
-function one(){let x=Math.random(),sum=0,r='ハズレ';for(const [name,p]of roles){sum+=p;if(x<sum){r=name;break}}let msg='';if(s.mode==='normal')msg=normalGame(r);else if(s.mode==='cz')msg=czGame(r);else if(s.mode==='at')msg=atGame(r);$('role').textContent=r;$('detail').textContent=msg||'追加当選なし';$('stepLabel').textContent=(s.mode==='normal'?'通常時':s.mode==='cz'?'CZ':'AT')+'・'+(s.mode==='normal'?s.normalG+'G':s.mode==='cz'?s.czG+'G':s.atPlayed+'G');render()}
-function render(){$('coins').textContent=Math.floor(s.coins).toLocaleString()+'枚';$('games').textContent=s.normalG+'G';$('atleft').textContent=s.at?s.at+'G':'—';$('diff').textContent=Math.floor(s.coins-s.start).toLocaleString()+'枚';$('stateTag').textContent=s.mode==='normal'?'通常時':s.mode==='cz'?s.cz:'AT中';$('atplayed').textContent=s.atPlayed+'G';$('added').textContent=s.added+'G';$('charts').textContent=s.charts+'枚';$('reach').textContent=s.reach+'回';$('high').textContent=[...Object.keys(s.high),...(s.battleHigh?['バトル高確']:[])].join('・')||'なし';$('czinfo').textContent=s.cz||'なし'}function run(n){for(let i=0;i<n;i++)one()}
-$('lever').onclick=one;$('ten').onclick=()=>run(10);$('fifty').onclick=()=>run(50);$('reset').onclick=()=>{if(confirm('遊技データをリセットしますか？')){s=fresh();$('log').innerHTML='<div>リセットしました。</div>';$('role').textContent='—';$('detail').textContent='ボタンを押して抽選開始';render()}};$('clearlog').onclick=()=>$('log').innerHTML='';$('startCoins').onchange=()=>{if(s.normalG===0&&s.atPlayed===0){s=fresh();render()}};s=fresh();render();})();
+const NORMAL=[['リプレイ',1/7.2,3],['共通ベル',1/17,15],['弱チェリー',1/90,1],['通常スイカ',1/115,3],['強チェリー',1/350,1],['チャンスベル',1/220,15],['強スイカ',1/1050,3],['リーチ目',1/8000,3]];
+const ATROLES=[['押し順ベル',1/1.97,8],['リプレイ',1/7.2,3],['共通ベル',1/17,15],['弱チェリー',1/90,1],['通常スイカ',1/115,3],['強チェリー',1/350,1],['チャンスベル',1/220,15],['強スイカ',1/1050,3],['リーチ目',1/300,3]];
+const BONUSROLES=[['押し順ベル',1/1.97,13],...ATROLES.slice(1)];
+let S,seq=0;
+function fresh(){let c=Math.max(0,Number($('startCoins').value)||3000);return{coins:c,start:c,normalG:0,totalNormal:0,at:0,atPlayed:0,added:0,charts:0,reach:0,mode:'normal',cz:null,czGame:0,high:{},battleHigh:0,water:0,history:[],episode:0,bonus:0,bonusNext:0,upper:false};}
+function add(g,why,events){S.at+=g;S.added+=g;events.push(why+' ＋'+g+'G')}
+function len(){return pick([[10,.5],[15,.2],[20,.2],[30,.1]])}
+function isWeak(r){return r==='弱チェリー'||r==='通常スイカ'}
+function isStrong(r){return ['強チェリー','チャンスベル','強スイカ'].includes(r)}
+function awardAT(){S.mode='at';S.at=50;S.atPlayed=0;S.charts=0;S.reach=0;S.high={};S.battleHigh=0;S.episode=0;S.bonus=0;S.bonusNext=0}
+function addHigh(k,n){S.high[k]=(S.high[k]||0)+n}
+function chooseCZ(type){S.mode='cz';S.cz=type;S.czGame=0}
+function periodicType(){return pick([['シェルズタウン',.5],['シロップ村',.35],['バラティエ',.15]])}
+function roleDraw(mode){let arr=mode==='normal'||mode==='cz'?NORMAL:mode==='bonus'?BONUSROLES:ATROLES;let x=Math.random(),sum=0;for(const [r,p] of arr){sum+=p;if(x<sum)return r}return'ハズレ'}
+function payoutFor(r,mode){let arr=mode==='normal'?NORMAL:mode==='bonus'?BONUSROLES:ATROLES;return (arr.find(x=>x[0]===r)||[])[2]||0}
+function direct(r,e){if(r==='弱チェリー'&&Math.random()<.25)add(pick([[10,.8],[30,.15],[50,.05]]),'弱チェリー直乗せ',e);
+if(r==='通常スイカ'&&Math.random()<.05)add(pick([[50,.8],[100,.15],[200,.025],[300,.025]]),'通常スイカ直乗せ',e);
+if(r==='強チェリー')add(pick([[30,.5],[50,.35],[100,.1],[300,.05]]),'強チェリー直乗せ',e);
+if(r==='チャンスベル')add(pick([[30,.9],[50,.08],[100,.02]]),'チャンスベル直乗せ',e);
+if(r==='強スイカ')add(pick([[100,.9],[300,.1]]),'強スイカ直乗せ',e)}
+function enterEpisode(e){S.bonus=20;S.bonusNext=0;e.push('エピソードボーナス20G開始')}
+function highDirect(r,e){if(S.high['チェリー高確']>0&&['弱チェリー','強チェリー'].includes(r))add(r==='弱チェリー'?10:30,'チェリー高確',e);
+if(S.high['スイカ高確']>0&&['通常スイカ','強スイカ'].includes(r))add(r==='通常スイカ'?50:100,'スイカ高確',e);
+if(S.high['ベル高確']>0&&['共通ベル','押し順ベル','チャンスベル'].includes(r))add(pick([[10,.6],[30,.3],[50,.1]]),'ベル高確',e)}
+function finishAT(e){S.mode='normal';S.at=0;S.normalG=0;S.atPlayed=0;S.charts=0;S.reach=0;S.high={};S.battleHigh=0;e.push('AT終了 → 通常時0Gから再スタート')}
+function periodicCheck(e){const rates={100:1,200:.2,300:1,400:.1,500:.15,600:1,700:.15,800:.3,900:.3};let p=rates[S.normalG];if(p&&Math.random()<p){chooseCZ(periodicType());e.push('周期CZ当選：'+S.cz)}}
+function normalStep(r,e){S.normalG++;S.totalNormal++;S.coins-=50/32;S.coins+=payoutFor(r,'normal');
+if(r==='通常スイカ'){S.water++;if(S.water>=10){S.water=0;if(Math.random()<.5){chooseCZ('フーシャ村');e.push('スイカ10回：フーシャ村CZ当選')}else e.push('スイカ10回：フーシャ村CZ抽選ハズレ')}}
+if(r==='リーチ目'){awardAT();e.push('リーチ目でAT直撃');return}
+if(S.mode==='cz')return;
+periodicCheck(e);if(S.mode==='cz')return;
+if((r==='強チェリー'&&Math.random()<.5)||(r==='チャンスベル'&&Math.random()<.3)||(r==='強スイカ')){chooseCZ('オレンジタウン');e.push('レア役CZ当選：オレンジタウン');return}
+if(S.normalG>=1000){awardAT();e.push('1000G天井：AT直撃')}
+}
+function periodicSuccess(type,r,g){if(type==='シェルズタウン')return ['チャンスベル','強チェリー','強スイカ'].includes(r)||(isWeak(r)&&Math.random()<.4);
+if(type==='シロップ村')return g===10?r!=='共通ベル'&&r!=='ハズレ':isWeak(r)||isStrong(r)||r==='リーチ目';
+if(type==='バラティエ')return isStrong(r)||r==='リーチ目'||(g===10&&(r==='リプレイ'||r==='共通ベル'))||((r==='リプレイ'||r==='共通ベル')&&Math.random()<.5);
+return r==='リーチ目'||isStrong(r)||isWeak(r)||(g>=5&&(r==='リプレイ'||r==='共通ベル'))||((r==='リプレイ'||r==='共通ベル')&&Math.random()<.5)}
+function czStep(r,e){S.czGame++;let ok=periodicSuccess(S.cz,r,S.czGame);if(ok){e.push(S.cz+'突破！');awardAT();return}
+if(S.czGame>=10){e.push(S.cz+'失敗 → 通常時へ');S.mode='normal';S.cz=null}}
+function battleTry(e){/* 詳細な4Gバトルは次段階で役別抽選を実装 */e.push('バトル高確中のバトル抽選（詳細実装待ち）')}
+function atStep(r,e){S.atPlayed++;S.coins+=payoutFor(r,'at')-2.5;
+if(r==='リーチ目'){S.reach++;S.bonusNext++;e.push('リーチ目：エピソードボーナス権利');if(S.reach>=3)e.push('リーチ目3回：上位ATチャレンジ権利')}
+direct(r,e);
+if(r==='強チェリー'){addHigh('チェリー高確',len());e.push('チェリー高確突入')}
+if(r==='強スイカ'){addHigh('スイカ高確',len());e.push('スイカ高確突入')}
+if(r==='チャンスベル'&&Math.random()<.1){addHigh('ベル高確',len());e.push('ベル高確突入')}
+if(r==='弱チェリー'&&Math.random()<.33){S.battleHigh+=len();e.push('バトル高確突入')}
+highDirect(r,e);
+if(S.battleHigh>0&&(isStrong(r)||(isWeak(r)&&Math.random()<.05)))battleTry(e);
+for(const k of Object.keys(S.high)){S.high[k]--;if(S.high[k]<=0)delete S.high[k]}
+if(S.battleHigh>0)S.battleHigh--;
+S.at--;if(S.at<=0)finishAT(e)}
+function bonusStep(r,e){S.coins+=payoutFor(r,'bonus')-0;S.bonus--;
+if(isWeak(r)){add(10,'ボーナス中弱レア役',e);if(Math.random()<.2)add(30,'追加上乗せ',e)}
+if(r==='強チェリー'||r==='チャンスベル'){add(30,'ボーナス中強レア役',e);if(Math.random()<.2)add(50,'追加上乗せ',e)}
+if(r==='強スイカ')add(100,'ボーナス中強スイカ',e);
+if(r==='リーチ目'){add(30,'ボーナス中リーチ目',e);S.bonusNext++;e.push('次回エピソードボーナス獲得')}
+if(S.bonus<=0){if(S.bonusNext>0){S.bonusNext--;S.bonus=20;e.push('次のエピソードボーナスへ')}else e.push('エピソードボーナス終了')}}
+function one(){let modeBefore=S.mode==='cz'?'CZ':S.mode==='normal'?'通常時':'AT';let roleMode=S.mode==='normal'?'normal':S.mode==='cz'?'cz':'at';let r=roleDraw(roleMode),pay=payoutFor(r,roleMode==='cz'?'normal':roleMode),events=[];
+if(S.mode==='normal')normalStep(r,events);else if(S.mode==='cz')czStep(r,events);else if(S.bonus>0)bonusStep(r,events);else atStep(r,events);
+if(S.mode==='normal'&&roleMode!=='normal'){} 
+if(S.mode==='normal'&&modeBefore==='通常時'){} 
+let result=events.join(' / ')||'追加当選なし';
+$('role').textContent=r;$('detail').textContent=result;$('payout').textContent='払い出し：'+pay+'枚'+(modeBefore==='AT'?'（下位AT）':'');
+$('stepLabel').textContent=modeBefore+'・'+(modeBefore==='通常時'?S.normalG+'G':modeBefore==='CZ'?S.czGame+'G':S.atPlayed+'G');
+S.history.unshift({n:++seq,mode:modeBefore,role:r,result,pay});if(S.history.length>500)S.history.pop();render()}
+function lamp(id,on,txt){$(id).textContent=on?txt:'消灯';$(id).className=on?'on':'off'}
+function render(){ $('coins').textContent=Math.floor(S.coins).toLocaleString()+'枚';$('games').textContent=S.normalG+'G';$('atleft').textContent=S.at?S.at+'G':'—';$('diff').textContent=Math.floor(S.coins-S.start).toLocaleString()+'枚';$('stateTag').textContent=S.mode==='normal'?'通常時':S.mode==='cz'?S.cz:'AT中';
+$('atplayed').textContent=S.atPlayed+'G';$('added').textContent=S.added+'G';$('charts').textContent=S.charts+'枚';$('reach').textContent=S.reach+'回';$('czinfo').textContent=S.cz||'なし';
+lamp('chLamp',!!S.high['チェリー高確'],S.high['チェリー高確']+'G');lamp('wmLamp',!!S.high['スイカ高確'],S.high['スイカ高確']+'G');lamp('bellLamp',!!S.high['ベル高確'],S.high['ベル高確']+'G');lamp('battleLamp',S.battleHigh>0,S.battleHigh+'G');lamp('czLamp',false,'未設定');
+$('waterCount').textContent=S.water+' / 10';$('waterNext').textContent='次の抽選まであと'+(10-S.water)+'回';$('waterBar').innerHTML=Array.from({length:10},(_,i)=>'<i class="'+(i<S.water?'hit':'')+'"></i>').join('');
+let next=[100,200,300,400,500,600,700,800,900,1000].find(x=>x>S.normalG)||'—';$('nextCycle').textContent=next==='—'?'—':next+'G';
+$('history').innerHTML=S.history.map(h=>'<tr><td>'+h.n+'</td><td>'+h.mode+'<br>'+h.role+'</td><td>'+escapeHtml(h.result)+'</td><td>'+h.pay+'枚</td></tr>').join('')}
+function escapeHtml(x){return String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function run(n){for(let i=0;i<n;i++)one()}
+$('lever').onclick=one;$('ten').onclick=()=>run(10);$('fifty').onclick=()=>run(50);
+$('reset').onclick=()=>{if(confirm('遊技データをリセットしますか？')){S=fresh();seq=0;$('role').textContent='—';$('detail').textContent='ボタンを押して抽選開始';$('payout').textContent='払い出し：—';render()}};
+$('clearlog').onclick=()=>{S.history=[];render()};
+$('startCoins').onchange=()=>{if(S.normalG===0&&S.atPlayed===0){S=fresh();render()}};
+S=fresh();render();
+})();
 </script></body></html>
